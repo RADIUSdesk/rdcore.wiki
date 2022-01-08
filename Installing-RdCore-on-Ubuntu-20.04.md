@@ -20,7 +20,7 @@ sudo apt-get -y install php-cli php-mysql php-gd php-curl php-xml php-mbstring p
 
 ```shell
 cd /var/www
-sudo git clone https://gitlab.com/radiusdesk-hosted/rdcore.git
+sudo git clone https://github.com/RADIUSdesk/rdcore.git
 # Supply your gitlab username and password
 ```
 *  This will create an **rdcore** directory containing some sub-folders.
