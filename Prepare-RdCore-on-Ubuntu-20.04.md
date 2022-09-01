@@ -153,9 +153,9 @@ sudo vi /etc/nginx/sites-available/default
 * Add the following inside the server section:
 
 ```shell
-location ~ ^/cake3/.+\.(jpg|jpeg|gif|png|ico|js|css)$ {
-    rewrite ^/cake3/rd_cake/webroot/(.*)$ /cake3/rd_cake/webroot/$1 break;
-    rewrite ^/cake3/rd_cake/(.*)$ /cake3/rd_cake/webroot/$1 break;
+location ~ ^/cake4/.+\.(jpg|jpeg|gif|png|ico|js|css)$ {
+    rewrite ^/cake4/rd_cake/webroot/(.*)$ /cake4/rd_cake/webroot/$1 break;
+    rewrite ^/cake4/rd_cake/(.*)$ /cake4/rd_cake/webroot/$1 break;
     access_log off;
     expires max;
     add_header Cache-Control public;
