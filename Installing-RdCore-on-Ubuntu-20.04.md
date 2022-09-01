@@ -3,7 +3,7 @@
 *  The previous section prepared everything to install RdCore. This section will go through the steps to install the latest version of RdCore.
 *  RdCore consists of four directories
    *  **rd** directory which contains all the HTML and JavaScript code and is used as the presentation layer for RdCore.
-   *  **cake3** is a CakePHP v3 application and can be considered the engine room. Here the data is processed before being presented by the presentation layer.
+   *  **cake4** is a CakePHP v4 application and can be considered the engine room. Here the data is processed before being presented by the presentation layer.
    *  **login** is a directory with various login pages which are centrally managed through the RdCore Dynamic Login Pages applet. Although this is optional, it is used by most installs.
    *  **AmpConf** is a directory containing the Auto Captive Portal's login page which is used to attach a device to a mesh.
 * Later we will create various symbolic links from locations inside RdCore to locations inside the web server's document root directory.
@@ -31,11 +31,11 @@ sudo git clone https://github.com/RADIUSdesk/rdcore.git
 ```shell
 cd /var/www/html
 sudo ln -s ../rdcore/rd ./rd
-sudo ln -s ../rdcore/cake3 ./cake3
+sudo ln -s ../rdcore/cake4 ./cake4
 sudo ln -s ../rdcore/login ./login
 sudo ln -s ../rdcore/AmpConf/build/production/AmpConf ./conf_dev
 sudo ln -s ../rdcore/login/rd_client/build/production/AmpConf ./usage
-sudo ln -s ../rdcore/cake3/rd_cake/setup/scripts/reporting ./reporting
+sudo ln -s ../rdcore/cake4/rd_cake/setup/scripts/reporting ./reporting
 ```
 
 ## Change Ownerships
@@ -44,17 +44,17 @@ sudo ln -s ../rdcore/cake3/rd_cake/setup/scripts/reporting ./reporting
 
 ```shell
 # For CakePHP3
-sudo mkdir -p  /var/www/html/cake3/rd_cake/logs
-sudo mkdir -p /var/www/html/cake3/rd_cake/webroot/files/imagecache
-sudo mkdir -p /var/www/html/cake3/rd_cake/tmp
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/tmp
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/logs
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/img/realms
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/img/dynamic_details
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/img/dynamic_photos
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/img/access_providers
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/img/hardwares
-sudo chown -R www-data. /var/www/html/cake3/rd_cake/webroot/files/imagecache
+sudo mkdir -p  /var/www/html/cake4/rd_cake/logs
+sudo mkdir -p /var/www/html/cake4/rd_cake/webroot/files/imagecache
+sudo mkdir -p /var/www/html/cake4/rd_cake/tmp
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/tmp
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/logs
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/img/realms
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/img/dynamic_details
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/img/dynamic_photos
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/img/access_providers
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/img/hardwares
+sudo chown -R www-data. /var/www/html/cake4/rd_cake/webroot/files/imagecache
 ```
 
 ### The Database
@@ -79,10 +79,10 @@ exit;
 *  Populate the database:
 
 ```shell
-sudo mysql -u root rd < /var/www/html/cake3/rd_cake/setup/db/rd.sql
+sudo mysql -u root rd < /var/www/html/cake4/rd_cake/setup/db/rd.sql
 ```
 
-*  Configure Nginx to rewrite some RdCore URLs starting with */cake3/rd_cake*.
+*  Configure Nginx to rewrite some RdCore URLs starting with */cake4/rd_cake*.
 *  Edit `/etc/nginx/sites-enabled/default`
 
 ```shell
@@ -93,7 +93,7 @@ sudo vi /etc/nginx/sites-enabled/default
 ```shell
 server_name _;
 
-location /cake3/rd_cake/node-reports/submit_report.json {
+location /cake4/rd_cake/node-reports/submit_report.json {
     try_files $uri $uri/ /reporting/reporting.php;
 }
 
@@ -102,9 +102,9 @@ location /cake3/rd_cake/node-reports/submit_report.json {
 *  Add the following configuration block inside the server section (This you can add towards the end):
 
 ```shell
-location /cake3/rd_cake {
-   rewrite ^/cake3/rd_cake(.+)$ /cake3/rd_cake/webroot$1 break;
-   try_files $uri $uri/ /cake3/rd_cake/index.php$is_args$args;
+location /cake4/rd_cake {
+   rewrite ^/cake4/rd_cake(.+)$ /cake4/rd_cake/webroot$1 break;
+   try_files $uri $uri/ /cake4/rd_cake/index.php$is_args$args;
 }
 ```
 
@@ -135,9 +135,9 @@ Password: **admin**
 *  To install and activate the cron scripts, run the following command:
 
 ```shell
-sudo cp /var/www/html/cake3/rd_cake/setup/cron/cron3 /etc/cron.d/
+sudo cp /var/www/html/cake4/rd_cake/setup/cron/cron4 /etc/cron.d/
 ```
-*  If you want to change the default intervals at which the scripts get executed, just edit the `/etc/cron.d/cron3` file.
+*  If you want to change the default intervals at which the scripts get executed, just edit the `/etc/cron.d/cron4` file.
 
 ## Add LETSENCRYPT certificate
 *  Rather than repeating existing documentation we will just add a URL with the instructions to do it.
