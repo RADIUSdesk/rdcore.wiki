@@ -26,7 +26,7 @@ sudo systemctl stop freeradius
 # Backup the original FreeRADIUSdirectory
 sudo mv /etc/freeradius /etc/freeradius.orig
 # Extract the RdCore modified FreeRADIUS directory
-sudo tar xzf /var/www/rdcore/cake3/rd_cake/setup/radius/freeradius-3-radiusdesk.tar.gz --one-top-level=/etc/freeradius/
+sudo tar xzf /var/www/rdcore/cake4/rd_cake/setup/radius/freeradius-3-radiusdesk.tar.gz --one-top-level=/etc/freeradius/
 sudo mv /etc/freeradius/freeradius /etc/freeradius/3.0
 sudo chown -R freerad. /etc/freeradius/3.0/
 sudo  mkdir /var/run/freeradius
@@ -130,7 +130,7 @@ sudo visudo
 
 ```shell
 # Members of the admin group may gain root privileges
-%admin ALL=(ALL) ALL www-data ALL = NOPASSWD:/var/www/html/cake3/rd_cake/setup/scripts/radmin_wrapper.pl 
+%admin ALL=(ALL) ALL www-data ALL = NOPASSWD:/var/www/html/cake4/rd_cake/setup/scripts/radmin_wrapper.pl 
 ```
 *  Confirm that this line is now inside the `/etc/sudoers` file
 
